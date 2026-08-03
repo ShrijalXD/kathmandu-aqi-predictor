@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kathmandu AQI Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="badge">AQI Forecasting Web App</span>
+            <h1>Kathmandu Air Quality Predictor</h1>
+            <p>Enter local weather conditions to calculate expected Air Quality Index.</p>
+        </header>
+
+        <main>
+            <form id="aqi-form" class="card">
+                <h2>Weather Parameters</h2>
+                <div class="grid">
+                    <div class="input-group">
+                        <label for="temperature">Temperature (°C)</label>
+                        <input type="number" id="temperature" step="0.1" value="22.5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="humidity">Humidity (%)</label>
+                        <input type="number" id="humidity" min="0" max="100" value="75" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="wind_speed">Wind Speed (10m km/h)</label>
+                        <input type="number" id="wind_speed" step="0.1" value="3.5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="soil_moisture">Soil Moisture (m³/m³)</label>
+                        <input type="number" id="soil_moisture" step="0.01" value="0.42" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="month">Month</label>
+                        <select id="month" required>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8" selected>August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="hour">Hour of Day (0–23)</label>
+                        <input type="number" id="hour" min="0" max="23" value="12" required>
+                    </div>
+                </div>
+                <button type="submit" id="submit-btn" class="btn">Calculate AQI</button>
+            </form>
+
+            <section id="result-card" class="card result-card hidden">
+                <div class="result-header">
+                    <span>Predicted AQI</span>
+                    <span id="aqi-category" class="status-pill">--</span>
+                </div>
+                <div class="aqi-display">
+                    <span id="aqi-value">--</span>
+                </div>
+                <p id="aqi-advice" class="advice-text"></p>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
